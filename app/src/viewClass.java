@@ -11,13 +11,12 @@ public class viewClass
     // 01/12/2026 change- change it to static so that every part of the program shares one Scanner on System.in
     private static final Scanner userInput = new Scanner(System.in);
     
-    //user input with validation. Only input. 
+    //user input with validation. Only input. Returns -1 if the input is not a number, so menus show "Invalid choice".
     public int getUserChoice() {
-        int userInputNumber = Integer.parseInt(userInput.nextLine().trim());
-            try {
-            return userInputNumber;
-        } catch (Exception e) {
-            return -1; 
+        try {
+            return Integer.parseInt(userInput.nextLine().trim());
+        } catch (NumberFormatException e) {
+            return -1;
         }
     }
     
@@ -75,6 +74,8 @@ public class viewClass
             case "terminateContract":
                 System.out.print("\n\nWhat contract would you like to terminate? Please write contractID: \nYour choice: ");
                 return userInput.nextLine().trim();
+            case "shoppingCart":
+                return userInput.nextLine();
             case "acceptTerms":
                 System.out.print("Do you accept these terms? (y/n): ");
                 return userInput.nextLine().trim().toLowerCase();
