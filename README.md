@@ -79,7 +79,7 @@ A seven-page company website in HTML, CSS and JavaScript: home, products with fi
  
 ## Team
 
-| | |
+| |
 |---|---|
 | **Business project** | Jack, Paul, Max and Noah |
 | **Java Application** | Max and Noah |
