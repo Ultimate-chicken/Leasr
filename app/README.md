@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".../docs/leasr_white.png" alt="Leasr logo" width="220">
+  <img src="https://raw.githubusercontent.com/Ultimate-Chicken/Leasr/main/docs/leasr_white.png" alt="Leasr logo" width="220">
 </p>
  
 <p align="center"><b>Rent smart. Live free.</b><br>
