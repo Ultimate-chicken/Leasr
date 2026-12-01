@@ -8,7 +8,7 @@ import java.util.Random;
  * of their respective types. These lists will be used throughout the program to access specific details or execute certain operations. 
  * Along with the aforementioned lists, a view object is also instantiated in the constructor, which will be used for all input and output.
  * The shopping cart objects will be created every time a contract is drafted. Within the controller class itself, we can see two main 
- * public methods: customer view and admin view. @author (Noah, Max, Ahmada) @version (28/03/2025) */
+ * public methods: customer view and admin view. @author (Noah, Max) @version (28/03/2025) */
 public class Controller
 {
     //arrayLists for contracts, products, and accounts. 
@@ -17,7 +17,6 @@ public class Controller
     public ArrayList<Account> accountList;
     public ArrayList<Product> shoppingCart;
     private viewClass view;
-    Scanner userInput = new Scanner(System.in);
 
     // Constructor. Note that shopping cart array list is initiated in the createContract method. 
     public Controller()
@@ -325,6 +324,7 @@ public class Controller
                     break;
                 case 4:
                     backToMainMenu = true;
+                    break;
                 default:
                     view.showSimpleMessage("Invalid choice.");
                     break;
@@ -405,7 +405,7 @@ public class Controller
         showCatalogue();
         view.showSimpleMessage("\n\nPlease, select the products you want (Write product IDs, separated by commas): ");
         
-        String[] shoppingCartReferences = userInput.nextLine().split(",");
+        String[] shoppingCartReferences = view.getUserString("shoppingCart").split(",");
         
         for (String reference : shoppingCartReferences) {
             int productIndex = getProductIndex(reference.trim());
