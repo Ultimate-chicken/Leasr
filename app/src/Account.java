@@ -4,7 +4,7 @@ import java.util.Date;
 
 /** This class just keeps information about the account itself. It is does not store products or leases, as all of that is done within the
  * controller class. There is a field in each (abstract) contract which is called linkedAccount which is used to link contracts with 
- * accounts, but this class by itself only stores account details. @author (Noah, Max, Ahmada) @version (28/03/2025) */
+ * accounts, but this class by itself only stores account details. @author (Noah, Max) @version (28/03/2025) */
 public class Account
 {
     private String accountID; 
