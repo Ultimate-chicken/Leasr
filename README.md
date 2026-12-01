@@ -1,13 +1,12 @@
 <p align="center">
   <img src="docs/leasr_white.png" alt="Leasr logo" width="220">
 </p>
-<h1 align="center">Leasr</h1>
  
 <p align="center"><b>Rent smart. Live free.</b><br>
 A digital-first platform rethinking how students access household appliances and furniture.</p>
 <p align="center">
   🌐 <a href="https://&lt;your-username&gt;.github.io/Leasr/">Live website</a> ·
-  📄 <a href="presentation/">Presentation</a> ·
+  📄 <a href="Java_OOP_Leasr.pdf">Presentation</a> ·
   ☕ <a href="app/">Java application</a>
 </p>
 > Leasr is a hypothetical business created as a university project (April 2025). All products, figures and customer details are fictional.
@@ -43,7 +42,7 @@ Students lease what they need for as long as they need it, then return, renew or
 - **Logo:** the letters "L" and "r" form the walls of a house that hold up a roof, representing the home. A thin line between them stands for recycling and circularity, and also nods to Amazon's A-to-Z arrow, suggesting a wide product range.
 - **Colours:** green for sustainability, growth and harmony. Primary green `#2b743a`, mid green `#d4ede0`, light green `#e9f5e7`.
 - **Typography and icons:** Poppins and Material Icons.
-The full guidelines are on the website's [brand identity page](https://<your-username>.github.io/Leasr/brand.html).
+The full guidelines are on the website's [brand identity page]<a href="docs/brand.html"></a>.
  
 ---
  
@@ -82,7 +81,7 @@ A seven-page company website in HTML, CSS and JavaScript: home, products with fi
  
 | | |
 |---|---|
-| **Business project** (research, business model, brand, presentation) | Jack, Paul, Max and Noah |
+| **Business project** | Jack, Paul, Max and Noah |
 | **Java Application** | Max and Noah |
 | **Website** | Max |
  
