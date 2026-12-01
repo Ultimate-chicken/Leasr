@@ -109,5 +109,5 @@ Business concept, brand identity, presentation, Java application and website cre
  
 ## License
  
-Released under the [MIT License](LICENSE).
+All rights reserved. See [LICENSE](LICENSE).
  
