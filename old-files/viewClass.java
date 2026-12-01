@@ -8,7 +8,8 @@ import java.util.Scanner;
  * @version (28/03/2025) */
 public class viewClass
 {
-    private Scanner userInput = new Scanner(System.in);
+    // 01/12/2026 change- change it to static so that every part of the program shares one Scanner on System.in
+    private static final Scanner userInput = new Scanner(System.in);
     
     //user input with validation. Only input. 
     public int getUserChoice() {
