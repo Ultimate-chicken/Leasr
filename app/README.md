@@ -1,4 +1,8 @@
-<img src="https://github.com/user-attachments/assets/a58734ea-1b24-499d-aaa0-bcce7de53a42" alt="leasr_white" style="max-width: 600px; width: 100%; height: auto;" />
+<p align="center">
+  <img src="docs/leasr_white.png" alt="Leasr logo" width="220">
+</p>
+ 
+<p align="center"><b>Rent smart. Live free.</b><br>
 
 A command-line leasing system written in Java. Customers can buy, lease or rent-to-own household products, and administrators can manage the product catalogue and view all contracts.
 
