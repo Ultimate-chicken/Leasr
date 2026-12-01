@@ -42,7 +42,7 @@ Students lease what they need for as long as they need it, then return, renew or
 - **Logo:** the letters "L" and "r" form the walls of a house that hold up a roof, representing the home. A thin line between them stands for recycling and circularity, and also nods to Amazon's A-to-Z arrow, suggesting a wide product range.
 - **Colours:** green for sustainability, growth and harmony. Primary green `#2b743a`, mid green `#d4ede0`, light green `#e9f5e7`.
 - **Typography and icons:** Poppins and Material Icons.
-The full guidelines are on the website's <a href="docs/brand.html">[brand identity page]</a>.
+The full guidelines are on the website's <a href="https://Ultimate-Chicken.github.io/Leasr/brand.html">brand identity page</a>.
  
 ---
  
@@ -50,9 +50,9 @@ The full guidelines are on the website's <a href="docs/brand.html">[brand identi
  
 ```
 Leasr/
-├── app/            Java leasing system (command line)
+├── app/            Java leasing system
 ├── docs/           Company website, published with GitHub Pages
-└── presentation/   Project presentation (PDF)
+└── Java_OOP_Leasr.pdf  Project presentation (PDF)
 ```
  
 ### Java application
@@ -80,7 +80,6 @@ A seven-page company website in HTML, CSS and JavaScript: home, products with fi
 ## Team
  
 | | |
-|---|---|
 | **Business project** | Jack, Paul, Max and Noah |
 | **Java Application** | Max and Noah |
 | **Website** | Max |
