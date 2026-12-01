@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leasr - Checkout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #2b743a;
+            padding: 15px 0;
+            color: white;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 120px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .nav-links li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 7px 0;
+            position: relative;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #6dcff6;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Checkout Page Styles */
+        .checkout-page {
+            padding-top: 100px;
+            background-color: #e9f5e7;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .checkout-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .checkout-form {
+            flex: 2;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+        }
+
+        .order-summary {
+            flex: 1;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .checkout-title {
+            color: #2b743a;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #2b743a;
+            outline: none;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-col {
+            flex: 1;
+        }
+
+        .rental-duration {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .duration-slider {
+            width: 100%;
+            margin: 10px 0;
+            color: #2b743a;
+        }
+
+        .duration-labels {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+        }
+
+        .duration-display {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2b743a;
+            margin: 15px 0;
+        }
+
+        .items-list {
+            margin-bottom: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .checkout-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #f2f2f2;
+            padding-bottom: 10px;
+        }
+
+        .checkout-item-image {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            margin-right: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        .checkout-item-details {
+            flex-grow: 1;
+        }
+
+        .checkout-item-name {
+            font-size: 0.9rem;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .checkout-item-price {
+            font-size: 0.9rem;
+            color: #2b743a;
+        }
+
+        .cost-breakdown {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .cost-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2b743a;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+        }
+
+        .checkout-btn {
+            background-color: #2b743a;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background-color: #215c2e;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            flex: 1;
+            min-width: 100px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover, .payment-method.selected {
+            border-color: #2b743a;
+            background-color: #e9f5e7;
+        }
+
+        
+
+        /* Footer */
+.footer {
+    background-color: #2b743a;
+    color: white;
+    padding: 50px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-logo img {
+    width: 120px;
+    margin-bottom: 15px;
+}
+
+.footer-logo p {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 20px;
+}
+
+.footer-links h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="initial-header" class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html"><img src="leasr_white.png" alt="Leasr Logo"></a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="HowItWorks.html">How it works?</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="sign.html" class="sign-in-btn">Sign In</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="checkout-page">
+        <div class="container checkout-container">
+            <div class="checkout-form">
+                <h2 class="checkout-title">Checkout</h2>
+
+                <div class="rental-duration">
+                    <h3>Rental Duration</h3>
+                    <div class="duration-display" id="duration-display">3 months</div>
+                    <input type="range" min="1" max="24" value="3" class="duration-slider" id="duration-slider">
+                    <div class="duration-labels">
+                        <span>1 month</span>
+                        <span>24 months</span>
+                    </div>
+                    <p>Longer rental periods may qualify for discounts!</p>
+                </div>
+
+                <h3>Shipping Information</h3>
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" class="form-control" required>
+                        </div>
+                        <div class="form-col">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Street Address</label>
+                    <input type="text" id="address" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="city">City</label>
+                            <input type="text" id="city" class="form-control" required>
+                        </div>
+                        <div class="form-col">
+                            <label for="zipCode">Postal Code</label>
+                            <input type="text" id="zipCode" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <select id="country" class="form-control" required>
+                        <option value="" disabled selected>Select your country</option>
+                        <option value="de">Ireland</option>
+                        <option value="fr">France</option>
+                        <option value="nl">Netherlands</option>
+                        <option value="be">Germany</option>
+                        <option value="at">United Kingdom</option>
+                        <option value="ch">Spain</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+
+                <h3>Payment Method</h3>
+                <div class="payment-methods">
+                    <div class="payment-method selected" onclick="selectPayment(this)">Card</div>
+                    <div class="payment-method" onclick="selectPayment(this)">PayPal</div>
+                    <div class="payment-method" onclick="selectPayment(this)">GPay</div>
+                </div>
+
+                <div class="form-group" id="credit-card-fields">
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="expDate">Expiration Date</label>
+                            <input type="text" id="expDate" class="form-control" placeholder="MM/YY">
+                        </div>
+                        <div class="form-col">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" class="form-control" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h2 class="checkout-title">Order Summary</h2>
+                <div class="items-list" id="checkout-items"> </div>
+
+                <div class="cost-breakdown">
+                    <div class="cost-row">
+                        <span>Subtotal (monthly)</span>
+                        <span id="subtotal">0 €</span>
+                    </div>
+                    <div class="cost-row">
+                        <span>Duration</span>
+                        <span id="duration-summary">3 months</span>
+                    </div>
+                    <div class="cost-row" id="discount-row" style="color: #2b743a;">
+                        <span>Discount</span>
+                        <span id="discount">0 €</span>
+                    </div>
+                    <div class="cost-row">
+                        <span>Shipping & Handling</span>
+                        <span id="shipping">15 €</span>
+                    </div>
+                    <div class="cost-total">
+                        <span>Total</span>
+                        <span id="total-cost">15 €</span>
+                    </div>
+                </div>
+
+                <button class="checkout-btn">Complete Order</button>
+            </div>
+        </div>
+    </main>
+
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="leasr_white.png" alt="Leasr Logo">
+                    <p>Making quality appliances accessible to everyone through affordable leasing options</p>
+                    <div class="social-icons">
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Browse Appliances</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Lease Agreement</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>+353 87 553 669</li>
+                        <li>info@leasr.com</li>
+                        <li>23 Cool Street</li>
+                        <li>Night City</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Items the user added on the products page (saved in localStorage by products.html)
+        const basketItems = JSON.parse(localStorage.getItem('basket')) || [];
+
+        // DOM elements
+        const durationSlider = document.getElementById('duration-slider');
+        const durationDisplay = document.getElementById('duration-display');
+        const durationSummary = document.getElementById('duration-summary');
+        const subtotalElement = document.getElementById('subtotal');
+        const discountElement = document.getElementById('discount');
+        const totalCostElement = document.getElementById('total-cost');
+        const checkoutItemsContainer = document.getElementById('checkout-items');
+
+        // Calculate base monthly cost
+        function calculateMonthlyCost() {
+            return basketItems.reduce((total, item) => total + item.price, 0);
+        }
+
+        // Calculate discount based on duration
+        function calculateDiscount(monthlyCost, months) {
+            let discountPercentage = 0;
+            
+            // Discount tiers based on rental duration
+            if (months >= 12) {
+                discountPercentage = 20; // 20% discount for 12+ months
+            } else if (months >= 6) {
+                discountPercentage = 10; // 10% discount for 6-11 months
+            } else if (months >= 3) {
+                discountPercentage = 5; // 5% discount for 3-5 months
+            }
+            
+            return (monthlyCost * months * discountPercentage / 100);
+        }
+
+        // Update cost calculations
+        function updateCosts() {
+            const months = parseInt(durationSlider.value);
+            const monthlyCost = calculateMonthlyCost();
+            const subtotal = monthlyCost * months;
+            const discount = calculateDiscount(monthlyCost, months);
+            const shipping = 15; // Fixed shipping cost
+            const total = subtotal - discount + shipping;
+            
+            durationDisplay.textContent = `${months} month${months > 1 ? 's' : ''}`;
+            durationSummary.textContent = `${months} month${months > 1 ? 's' : ''}`;
+            subtotalElement.textContent = `${subtotal} €`;
+            discountElement.textContent = `-${discount} €`;
+            totalCostElement.textContent = `${total} €`;
+            
+            // Show/hide discount row based on whether there is a discount
+            document.getElementById('discount-row').style.display = discount > 0 ? 'flex' : 'none';
+        }
+
+        // Render basket items in checkout
+        function renderCheckoutItems() {
+            checkoutItemsContainer.innerHTML = '';
+
+            if (basketItems.length === 0) {
+                checkoutItemsContainer.innerHTML = '<p>Your basket is empty.</p>';
+                return;
+            }
+
+            basketItems.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.classList.add('checkout-item');
+                
+                itemElement.innerHTML = `
+                    <div class="checkout-item-image"></div>
+                    <div class="checkout-item-details">
+                        <h4 class="checkout-item-name">${item.name}</h4>
+                        <p class="checkout-item-price">${item.price} €/month</p>
+                    </div>
+                `;
+                
+                checkoutItemsContainer.appendChild(itemElement);
+            });
+        }
+
+        // Toggle payment method selection
+        function selectPayment(element) {
+            // Remove selected class from all payment methods
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked element
+            element.classList.add('selected');
+            
+            // Show/hide appropriate payment fields
+            const creditCardFields = document.getElementById('credit-card-fields');
+            if (element.textContent === 'Credit Card') {
+                creditCardFields.style.display = 'block';
+            } else {
+                creditCardFields.style.display = 'none';
+            }
+        }
+
+        // Initialize page
+        window.onload = function() {
+            renderCheckoutItems();
+            updateCosts();
+            
+            // Add event listener for duration slider
+            durationSlider.addEventListener('input', updateCosts);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leasr - Products Catalog</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header id="initial-header" class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html"><img src="leasr_white.png" alt="Leasr Logo"></a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="HowItWorks.html">How it works?</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="sign.html" class="sign-in-btn">Sign In</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="products-page">
+        <div class="container products-container">
+            <aside class="sidebar">
+                <h3>Filter By</h3>
+                <div class="search-box">
+                    <input type="text" placeholder="Search appliances...">
+                </div>
+                <div class="filter-section">
+                    <div class="filter-group">
+                        <div class="filter-row">
+                            <label>
+                                <input type="checkbox" id="kitchen" name="category" value="kitchen">
+                                Kitchen
+                            </label>
+                            <label>
+                                <input type="checkbox" id="comfort" name="category" value="comfort">
+                                Comfort
+                            </label>
+                        </div>
+                        <div class="filter-row">
+                            <label>
+                                <input type="checkbox" id="cleaning" name="category" value="cleaning">
+                                Cleaning
+                            </label>
+                            <label>
+                                <input type="checkbox" id="outdoors" name="category" value="outdoors">
+                                Outdoors
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>State</label>
+                        <select id="state-filter">
+                            <option value="">All</option>
+                            <option value="new">New</option>
+                            <option value="used">Used</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Price Range (€/month)</label>
+                        <div class="price-slider-container">
+                            <input type="range" class="price-slider" min="0" max="100" value="50" id="price-slider">
+                            <div class="price-labels">
+                                <span id="min-price">0</span>
+                                <span id="max-price">100+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Brand</label>
+                        <select id="brand-filter">
+                            <option value="">All Brands</option>
+                            <option value="bosch">Bosch</option>
+                            <option value="samsung">Samsung</option>
+                            <option value="haller">Haller</option>
+                            <option value="lg">LG</option>
+                            <option value="whirlpool">Whirlpool</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Sort By</label>
+                        <select id="sort-by">
+                            <option value="default">Default</option>
+                            <option value="price-low-high">Price (Low to High)</option>
+                            <option value="price-high-low">Price (High to Low)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Filter By</label>
+                        <label>
+                            <input type="checkbox" id="currently-discounted" name="filter" value="discounted">
+                            Currently Discounted
+                        </label><br>
+                        <label>
+                            <input type="checkbox" id="popular-finds" name="filter" value="popular">
+                            Popular Finds
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="products-grid" id="products-list">
+            </section>
+
+            <aside class="basket-sidebar">
+                <h3>Shopping Basket</h3>
+                <ul class="basket-items" id="basket-items-list">
+                    <li class="empty-basket" id="empty-basket-message">Your basket is empty.</li>
+                </ul>
+                <div class="basket-total" id="basket-total">Total: 0 €/m</div>
+                <a href="#" class="checkout-button">Proceed to Checkout</a>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="leasr_white.png" alt="Leasr Logo">
+                    <p>Making quality appliances accessible to everyone through affordable leasing options</p>
+                    <div class="social-icons">
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                        <a href="#">🔗</a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Browse Appliances</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Lease Agreement</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>+353 87 553 669</li>
+                        <li>info@leasr.com</li>
+                        <li>23 Cool Street</li>
+                        <li>Night City</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        const products = [
+
+            { name: "Bosch Washing Machine", price: 33, category: "kitchen", state: "new", brand: "bosch" },
+            { name: "Samsung Hyun Kettle", price: 4, category: "kitchen", state: "used", brand: "samsung" },
+            { name: "Haller Tumble Dryer", price: 13, category: "cleaning", state: "new", brand: "haller" },
+            { name: "Comfort Sofa", price: 16, category: "comfort", state: "used", brand: "generic" },
+            { name: "LG Refrigerator", price: 45, category: "kitchen", state: "new", brand: "lg" },
+            { name: "Whirlpool Dishwasher", price: 28, category: "kitchen", state: "new", brand: "whirlpool" },
+            { name: "Cozy Armchair", price: 11, category: "comfort", state: "new", brand: "generic" },
+            { name: "Robot Vacuum Cleaner", price: 22, category: "cleaning", state: "new", brand: "generic" },
+            { name: "Garden Table Set", price: 19, category: "outdoors", state: "new", brand: "generic" },
+            { name: "Microwave Oven", price: 7, category: "kitchen", state: "used", brand: "generic" },
+            { name: "Floor Lamp", price: 5, category: "comfort", state: "used", brand: "generic" },
+            { name: "Steam Mop", price: 9, category: "cleaning", state: "used", brand: "generic" },
+            { name: "BBQ Grill", price: 25, category: "outdoors", state: "new", brand: "generic" },
+            { name: "Toaster Oven", price: 6, category: "kitchen", state: "new", brand: "generic" },
+            { name: "TV Stand", price: 10, category: "comfort", state: "new", brand: "generic" },
+            { name: "Handheld Vacuum", price: 12, category: "cleaning", state: "new", brand: "generic" },
+            { name: "Patio Umbrella", price: 15, category: "outdoors", state: "used", brand: "generic" },
+        ];
+
+        let basket = JSON.parse(localStorage.getItem('basket')) || [];
+
+        const productsListDiv = document.getElementById('products-list');
+        const basketItemsList = document.getElementById('basket-items-list');
+        const basketTotalElement = document.getElementById('basket-total');
+        const emptyBasketMessage = document.getElementById('empty-basket-message');
+        const priceSlider = document.getElementById('price-slider');
+        const minPriceLabel = document.getElementById('min-price');
+        const maxPriceLabel = document.getElementById('max-price');
+        const stateFilter = document.getElementById('state-filter');
+        const brandFilter = document.getElementById('brand-filter');
+        const sortBySelect = document.getElementById('sort-by');
+
+        function renderProducts(productList) {
+            productsListDiv.innerHTML = '';
+            if (productList.length === 0) {
+                productsListDiv.innerHTML = '<p>No products found matching your criteria.</p>';
+                return;
+            }
+            productList.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.classList.add('product-card');
+                productCard.dataset.name = product.name;
+                productCard.dataset.price = product.price;
+
+                productCard.innerHTML = `
+                    <div class="product-image-container">
+                        <button class="add-to-basket-btn" data-name="${product.name}" data-price="${product.price}">+</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-details">${product.state.charAt(0).toUpperCase() + product.state.slice(1)}, ${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
+                        <p class="product-price">${product.price} €/m</p>
+                    </div>
+                `;
+                productsListDiv.appendChild(productCard);
+            });
+
+            // Add event listeners to the newly created "Add to Basket" buttons
+            const addToBasketButtons = document.querySelectorAll('.add-to-basket-btn');
+            addToBasketButtons.forEach(button => {
+                button.addEventListener('click', addToBasket);
+            });
+        }
+
+        function addToBasket(event) {
+            const button = event.target;
+            const name = button.dataset.name;
+            const price = parseFloat(button.dataset.price);
+            const existingItem = basket.find(item => item.name === name);
+
+            if (existingItem) {
+                alert('This item is already in your basket.');
+                return;
+            }
+
+            basket.push({ name, price });
+            localStorage.setItem('basket', JSON.stringify(basket)); // Store in localStorage
+            renderBasket();
+        }
+
+        function removeFromBasket(name) {
+            basket = basket.filter(item => item.name !== name);
+            localStorage.setItem('basket', JSON.stringify(basket)); // Update localStorage
+            renderBasket();
+        }
+
+        function renderBasket() {
+            basketItemsList.innerHTML = '';
+            let total = 0;
+
+            if (basket.length === 0) {
+                emptyBasketMessage.style.display = 'block';
+            } else {
+                emptyBasketMessage.style.display = 'none';
+                basket.forEach(item => {
+                    const listItem = document.createElement('li');
+                    listItem.classList.add('basket-item');
+                    listItem.innerHTML = `
+                        <div class="basket-item-image"></div>
+                        <div class="basket-item-details">
+                            <h4 class="basket-item-name">${item.name}</h4>
+                            <p class="basket-item-price">${item.price} €/m</p>
+                        </div>
+                        <button class="basket-item-remove" data-name="${item.name}">×</button>
+                    `;
+                    basketItemsList.appendChild(listItem);
+                    total += item.price;
+                });
+
+                const removeButtons = basketItemsList.querySelectorAll('.basket-item-remove');
+                removeButtons.forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const itemName = event.target.dataset.name;
+                        removeFromBasket(itemName);
+                    });
+                });
+            }
+
+            basketTotalElement.textContent = `Total: ${total.toFixed(0)} €/m`;
+        }
+
+        function filterProducts() {
+            const categoryFilters = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+            const stateFilterValue = stateFilter.value;
+            const brandFilterValue = brandFilter.value;
+            const priceLimit = parseInt(priceSlider.value);
+
+            let filteredProducts = products;
+
+            if (categoryFilters.length > 0) {
+                filteredProducts = filteredProducts.filter(product => categoryFilters.includes(product.category));
+            }
+
+            if (stateFilterValue !== '') {
+                filteredProducts = filteredProducts.filter(product => product.state === stateFilterValue);
+            }
+
+            if (brandFilterValue !== '') {
+                filteredProducts = filteredProducts.filter(product => product.brand === brandFilterValue);
+            }
+
+            filteredProducts = filteredProducts.filter(product => product.price <= priceLimit);
+
+            const sortByValue = sortBySelect.value;
+            if (sortByValue === 'price-low-high') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortByValue === 'price-high-low') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            }
+
+            renderProducts(filteredProducts);
+        }
+
+        // Event listeners for filters and sorting
+        const categoryCheckboxes = document.querySelectorAll('input[name="category"]');
+        categoryCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', filterProducts);
+        });
+
+        stateFilter.addEventListener('change', filterProducts);
+        brandFilter.addEventListener('change', filterProducts);
+        sortBySelect.addEventListener('change', filterProducts);
+
+        priceSlider.addEventListener('input', () => {
+            const price = priceSlider.value;
+            minPriceLabel.textContent = '0';
+            maxPriceLabel.textContent = price >= 100 ? '100+' : price;
+            filterProducts();
+        });
+
+        // Initial rendering of products
+        renderProducts(products);
+        renderBasket(); // Render initial empty basket
+
+        renderBasket();
+
+        // Update "Proceed to Checkout" link
+        const checkoutButton = document.querySelector('.checkout-button');
+        if (checkoutButton) {
+            checkoutButton.href = 'checkout.html';
+        }
+    </script>
+</body>
+</html>

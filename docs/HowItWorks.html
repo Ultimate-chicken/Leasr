@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <title>How It Works - Leasr</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #e9f5e7;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* Headers */
+        .header {
+            background-color: #2b743a;
+            padding: 15px 0;
+            color: white;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .initial-header {
+            top: 0;
+        }
+
+        .main-header {
+            top: 0;
+            transform: translateY(-100%);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 120px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .nav-links li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 7px 0;
+            position: relative;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .sign-in-btn {
+            background-color: #ffffff;
+            color: #2b743a !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .sign-in-btn:hover {
+            background-color: #d4ede0;
+        }
+
+        /* Page Content */
+        .page-content {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .section {
+            padding: 80px 0;
+            background-color: #e9f5e7;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2b743a;
+            font-size: 2.2rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
+        /* Process Steps */
+        .process-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            display: flex;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+
+        .process-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .step-number {
+            background-color: #2b743a;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .process-step:nth-child(even) .step-number {
+            margin-right: 0;
+            margin-left: 20px;
+        }
+
+        .step-content {
+            flex: 1;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-content h3 {
+            color: #2b743a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            padding: 30px 20px;
+            text-align: center;
+            background-color: #ffffff;
+            border: 1px solid #c3c1c1;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #2b743a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 30px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #2b743a;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            padding: 20px;
+            background-color: #d4ede0;
+            color: #2b743a;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background-color: #e9f5e7;
+            padding: 80px 0;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .primary-btn {
+            background-color: #2b743a;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background-color: #215c2e;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #2b743a;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-logo img {
+            width: 120px;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+        }
+
+        .footer-links h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .process-step, .process-step:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-number {
+                margin: 0 0 20px 0;
+            }
+            
+            .process-step:nth-child(even) .step-number {
+                margin: 0 0 20px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="initial-header" class="header initial-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html"><img src="leasr_white.png" alt="Leasr Logo"></a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="HowItWorks.html" class="active">How it works?</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="sign.html" class="sign-in-btn">Sign In</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-content">
+        <section class="hero-section section">
+            <div class="container">
+                <h1 class="section-heading">How Leasr Works</h1>
+                <p class="section-subtitle">We've designed a simple, hassle-free process to get you the appliances you need without the headaches of ownership.</p>
+                
+                <div class="process-container">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Browse Our Selection</h3>
+                            <p>Explore our wide range of high-quality, energy-efficient appliances from leading brands. Filter by category, brand, price, or features to find exactly what you need.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Choose Your Lease Term</h3>
+                            <p>Select a lease period that works for you - from 6 months to 3 years. The longer your lease, the lower your monthly payments. Need flexibility? We've got plans for that too.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Schedule Delivery</h3>
+                            <p>Pick a delivery date that's convenient for you. Our team will deliver and professionally install your appliances, making sure everything works perfectly before they leave.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Enjoy Worry-Free Use</h3>
+                            <p>Use your appliances with peace of mind. If anything goes wrong, our technicians will repair or replace the item promptly at no extra cost to you.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Return, Renew, or Upgrade</h3>
+                            <p>When your lease period ends, you can return the appliances (we'll handle the pickup), renew your lease, or upgrade to newer models - whatever suits your changing needs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section section">
+            <div class="container">
+                <h2 class="section-heading">Our Core Values</h2>
+                <p class="section-subtitle">At Leasr, we've built our business around addressing key pain points in the appliance market.</p>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <img src="https://fonts.gstatic.com/s/i/materialicons/verified_user/v6/24px.svg" alt="Trust Icon" width="30" height="30" style="filter: invert(100%);">
+                        </div>
+                        <h3>Trust</h3>
+                        <p>No more uncertainty with second-hand purchases. All our appliances are professionally maintained and come with full warranty coverage throughout your lease period.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <img src="https://fonts.gstatic.com/s/i/materialicons/attach_money/v6/24px.svg" alt="Affordability Icon" width="30" height="30" style="filter: invert(100%);">
+                        </div>
+                        <h3>Affordability</h3>
+                        <p>Avoid large upfront costs and pay manageable monthly installments. Perfect for those who need quality appliances without the hefty price tag.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <img src="https://fonts.gstatic.com/s/i/materialicons/home/v6/24px.svg" alt="Convenience Icon" width="30" height="30" style="filter: invert(100%);">
+                        </div>
+                        <h3>Convenience</h3>
+                        <p>We handle everything from delivery and setup to maintenance and eventual pickup. No more shopping around, comparing models, or dealing with returns.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <img src="https://fonts.gstatic.com/s/i/materialicons/swap_horiz/v6/24px.svg" alt="Flexibility Icon" width="30" height="30" style="filter: invert(100%);">
+                        </div>
+                        <h3>Flexibility</h3>
+                        <p>Change your mind? Need to upgrade? No problem. We allow you to modify your lease terms, return items, or upgrade your selection as your circumstances change.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section section">
+            <div class="container">
+                <h2 class="section-heading">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Find answers to our most commonly asked questions</p>
+                
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            What happens if an appliance breaks down during my lease?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            If an appliance malfunctions during your lease period, simply contact our customer service team. We'll send a technician to assess the problem and either repair or replace the appliance at no additional cost to you, provided the damage wasn't caused by misuse.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Can I end my lease early if my circumstances change?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Yes, we understand that life can be unpredictable. You can terminate your lease early for a modest fee that decreases the longer you've been leasing. Contact our customer service team to discuss your specific situation and we'll work out the best solution.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Are all appliances new?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            We offer both new and certified refurbished appliances. Our refurbished items undergo rigorous testing and restoration by certified technicians to ensure they meet our high-quality standards. All appliances, whether new or refurbished, come with the same warranty and service guarantees.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Do you offer installation services?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Yes! Professional installation is included with all our major appliance leases. Our team will deliver, install, and test the appliance to ensure everything is working properly. They'll also remove all packaging materials and provide a brief demonstration of how to use your new appliance.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            What areas do you service?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            We currently service major metropolitan areas such as Dublin, Galway or Cork. During the checkout process, you can verify if your address is within our service area. We're continuously expanding our coverage, so check back if your area isn't currently served.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2 class="section-heading">Ready to start leasing?</h2>
+                <p class="section-subtitle">Join thousands of satisfied customers who are enjoying quality appliances without the hefty upfront costs.</p>
+                <a href="products.html" class="btn primary-btn">Browse Appliances</a>
+            </div>
+        </section>
+    </div>
+
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="leasr_white.png" alt="Leasr Logo">
+                    <p>Making quality appliances accessible to everyone through affordable leasing options</p>
+                    <div class="social-icons">
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="products.html">Browse Appliances</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Lease Agreement</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>+353 87 553 669</li>
+                        <li>info@leasr.com</li>
+                        <li>23 Cool Street</li>
+                        <li>Night City</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ Toggle
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const faqItem = question.parentElement;
+                    faqItem.classList.toggle('active');
+                    
+                    // Update the plus/minus sign
+                    const sign = question.querySelector('span');
+                    sign.textContent = faqItem.classList.contains('active') ? '−' : '+';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
